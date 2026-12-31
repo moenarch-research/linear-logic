@@ -58,17 +58,21 @@ def bang (E : Exponential Q) (a : Q) : Q :=
 
 variable (E : Exponential Q) {a b : Q}
 
+/-- `!a` can be used once: it lies below `a`. -/
 theorem bang_le (a : Q) : E.bang a ≤ a :=
   sSup_le fun _ hx => hx.2
 
+/-- `!a` can be thrown away: it lies below the unit. -/
 theorem bang_le_one (a : Q) : E.bang a ≤ 1 :=
   sSup_le fun x hx => E.le_one' x hx.1
 
+/-- A reusable element below `a` lies below `!a`. -/
 theorem le_bang {x : Q} (hx : x ∈ E.toSubmonoid) (hxa : x ≤ a) : x ≤ E.bang a :=
   le_sSup ⟨hx, hxa⟩
 
 variable [IsQuantale Q]
 
+/-- `!a` can be copied. -/
 theorem bang_le_mul_self (a : Q) : E.bang a ≤ E.bang a * E.bang a :=
   sSup_le fun x hx => (E.le_mul_self' x hx.1).trans
     (mul_le_mul' (E.le_bang hx.1 hx.2) (E.le_bang hx.1 hx.2))
@@ -126,6 +130,7 @@ def Formula.eval (E : Exponential Q) (v : α → Q) : Formula α → Q
   | plus A B => A.eval E v ⊔ B.eval E v
   | bang A => E.bang (A.eval E v)
 
+/-- The value of the tensor of a list is the product of the values. -/
 theorem Formula.eval_tensorList (E : Exponential Q) (v : α → Q) (l : List (Formula α)) :
     (tensorList l).eval E v = ((l.map (eval E v) : List Q) : Multiset Q).prod := by
   induction l with
@@ -137,6 +142,8 @@ value of `A`. -/
 def Holds (E : Exponential Q) (v : α → Q) (Γ : Multiset (Formula α)) (A : Formula α) : Prop :=
   (Γ.map (Formula.eval E v)).prod ≤ A.eval E v
 
+/-- A sequent with one formula on the left holds iff the value on the left is at most that on the
+right. -/
 theorem holds_singleton {E : Exponential Q} {v : α → Q} {A B : Formula α} :
     Holds E v {A} B ↔ A.eval E v ≤ B.eval E v := by
   simp [Holds]
