@@ -1,0 +1,26 @@
+name = "LinearLogic"
+version = "0.1.0"
+description = "Intuitionistic linear logic: sequent calculus, cut elimination, quantale semantics and Petri nets"
+keywords = ["logic", "linear logic", "cut elimination", "phase semantics", "Petri nets"]
+homepage = "https://github.com/moenarch-research/linear-logic"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["LinearLogic"]
+testDriver = "LinearLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "LinearLogic"
+
+[[lean_lib]]
+name = "LinearLogicTest"
+globs = ["LinearLogicTest.+"]
