@@ -90,10 +90,12 @@ def Subformula (A : Formula α) : Formula α → Prop
   | plus B C => A = plus B C ∨ A.Subformula B ∨ A.Subformula C
   | bang B => A = bang B ∨ A.Subformula B
 
+/-- Every formula is a subformula of itself. -/
 @[refl]
 theorem Subformula.refl (A : Formula α) : A.Subformula A := by
   cases A <;> simp [Subformula]
 
+/-- A subformula of a subformula is a subformula. -/
 theorem Subformula.trans {A B C : Formula α} (hAB : A.Subformula B) (hBC : B.Subformula C) :
     A.Subformula C := by
   induction C with
@@ -374,8 +376,10 @@ def Derivable (Γ : Multiset (Formula α)) (A : Formula α) : Prop :=
 
 namespace Derivable
 
+/-- The identity axiom. -/
 theorem ax (A : Formula α) : Derivable {A} A := ⟨.ax A⟩
 
+/-- The cut rule: a derivable formula can be used in place of an assumption. -/
 theorem cut (h : Derivable Γ A) (h' : Derivable (A ::ₘ Δ) C) : Derivable (Γ + Δ) C :=
   let ⟨p⟩ := h; let ⟨q⟩ := h'; ⟨.cut p q⟩
 

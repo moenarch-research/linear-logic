@@ -215,6 +215,7 @@ axiom is atomic. -/
 theorem Proof.cut_elimination (p : Proof Γ A) : ∃ q : Proof Γ A, q.CutFree ∧ q.AtomicAxioms :=
   Syntactic.cutFreeDerivable_of_holds (Derivable.sound ⟨p⟩ _ _)
 
+/-- Cut elimination for sequents: what is derivable has a cut-free derivation, and conversely. -/
 theorem derivable_iff_cutFreeDerivable : Derivable Γ A ↔ CutFreeDerivable Γ A :=
   ⟨fun ⟨p⟩ => p.cut_elimination, CutFreeDerivable.derivable⟩
 
