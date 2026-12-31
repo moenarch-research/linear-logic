@@ -4,6 +4,8 @@
 
 Intuitionistic linear logic with tensor, linear implication, the additives and `!`, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/linear-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/linear-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -49,6 +51,14 @@ Cut elimination is proved with Okada’s phase-space argument. It shows that a c
 In the semantics `!` is read through a chosen submonoid of elements that can be thrown away and copied. Soundness holds for every choice. Completeness is proved for all choices together. It fails if only the unit is reusable, and nothing is proved about the choice of all such elements.
 
 The decision procedure covers formulas without `!`. It is an exhaustive search that takes exponential time. Nothing is proved here about decidability with `!`.
+
+## Related work
+
+* [CSLib](https://github.com/leanprover/cslib) has classical linear logic with proof trees, logical equivalences, the expansion of identity axioms and phase semantics. When we looked, cut elimination and completeness were on its list of open tasks. It also has a library of Petri nets, without a connection to linear logic.
+* [LinearLogic](https://github.com/FormalizedFormalLogic/LinearLogic) of the project Formalized Formal Logic has calculi for classical linear logic, also with quantifiers, and for several fragments, and it has phase spaces, coherence spaces and Girard’s geometry of interaction. We found no cut-elimination theorem in it.
+* [formal-papers](https://github.com/google-deepmind/formal-papers), a large collection of formalised papers, has phase spaces after Okada and a completeness theorem for intuitionistic linear logic without `!`, with respect to a semantics of atomic rules.
+* [MeTTapedia](https://github.com/zariuq/MeTTapedia) proves for a calculus with tensor and declared rules that proofs correspond to runs of multiset rewriting. This is close to the theorem on Petri nets here, which uses the full calculus and expresses the transitions by formulas with `!`.
+* [petri-nets-lean4](https://github.com/franck44/petri-nets-lean4) treats Petri nets themselves, with covering graphs.
 
 ## Checks
 
